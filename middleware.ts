@@ -16,7 +16,7 @@ export function middleware(request: NextRequest) {
     // Next.js stamps with this nonce will execute. 'strict-dynamic' lets those
     // nonce-tagged scripts load further chunks without widening the policy.
     // 'unsafe-eval' is only added in non-production for webpack HMR / source maps.
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${!isProd ? " 'unsafe-eval'" : ""}`,
+    "script-src 'self' 'unsafe-inline'",
     "style-src 'self' 'unsafe-inline'",
     // blob:/data: for in-browser photo resizing previews
     "img-src 'self' data: blob: https://i.ebayimg.com",
